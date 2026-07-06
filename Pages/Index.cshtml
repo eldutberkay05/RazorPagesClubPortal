@@ -1,0 +1,85 @@
+@page
+@model IndexModel
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+@{
+    ViewData["Title"] = "Ana Sayfa";
+    var userRole = HttpContextAccessor.HttpContext?.Session.GetString("UserRole") ?? "User";
+    var userFullName = HttpContextAccessor.HttpContext?.Session.GetString("UserFullName") ?? "Ziyaretçi Üye";
+}
+
+<div class="container mt-4">
+    
+    <div class="p-5 mb-4 text-white rounded-4 shadow-lg"
+         style="background: linear-gradient(135deg, #4f46e5, #06b6d4, #a855f7);">
+        <div class="container-fluid py-4">
+            <h1 class="display-5 fw-bold"><i class="fa-solid fa-users-rectangle me-2"></i>razorProje Portalı</h1>
+            <p class="col-md-8 fs-5">
+                Hoş geldiniz, <strong>@userFullName</strong>! Bu portal üzerinden kayıtlı üye bilgilerini, aktif sosyal kulüpleri ve kulüplere dair istatistik raporlarını kolayca yönetebilir ve inceleyebilirsiniz.
+            </p>
+            <div class="mt-4">
+                <a href="/Clubs/Index" class="btn btn-light btn-lg fw-bold me-2 shadow-sm">
+                    Kulüpleri İncele
+                </a>
+                <a href="/Members/Index" class="btn btn-outline-light btn-lg fw-bold shadow-sm">
+                    Üyeleri Yönet
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5 justify-content-center">
+        <div class="col-md-5 mb-3">
+            <div class="card border-0 shadow rounded-4 text-center overflow-hidden">
+                <div class="card-header bg-primary text-white py-3">
+                    <h5 class="mb-0 fw-bold"><i class="fa-solid fa-people-group me-2"></i>Toplam Kulüp Sayısı</h5>
+                </div>
+                <div class="card-body py-4">
+                    <h1 class="display-3 fw-bold text-primary mb-0">@Model.ClubsCount</h1>
+                </div>
+                <div class="card-footer bg-white border-0 pb-3">
+                    <a href="/Clubs/Index" class="btn btn-outline-primary btn-sm rounded-pill px-4 fw-bold">Kulüp Listesi &rarr;</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-5 mb-3">
+            <div class="card border-0 shadow rounded-4 text-center overflow-hidden">
+                <div class="card-header bg-success text-white py-3">
+                    <h5 class="mb-0 fw-bold"><i class="fa-solid fa-users me-2"></i>Toplam Üye Sayısı</h5>
+                </div>
+                <div class="card-body py-4">
+                    <h1 class="display-3 fw-bold text-success mb-0">@Model.MembersCount</h1>
+                </div>
+                <div class="card-footer bg-white border-0 pb-3">
+                    <a href="/Members/Index" class="btn btn-outline-success btn-sm rounded-pill px-4 fw-bold">Üye Listesi &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-lg rounded-4 mb-4">
+        <div class="card-header text-white rounded-top-4" style="background: linear-gradient(135deg, #1e293b, #334155);">
+            <h4 class="mb-0 fw-bold"><i class="fa-solid fa-compass me-2"></i>Hızlı İşlemler</h4>
+        </div>
+        <div class="card-body p-4">
+            <div class="row text-center">
+                <div class="col-md-4 mb-3">
+                    <a href="/Clubs/Index" class="btn btn-primary w-100 py-3 fw-bold rounded-4 shadow-sm">
+                        <i class="fa-solid fa-people-group d-block fs-3 mb-2"></i> Kulüpler Sayfası
+                    </a>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <a href="/Members/Index" class="btn btn-success w-100 py-3 fw-bold rounded-4 shadow-sm">
+                        <i class="fa-solid fa-users d-block fs-3 mb-2"></i> Üyeler Sayfası
+                    </a>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <a href="/Reports/Index" class="btn btn-danger w-100 py-3 fw-bold rounded-4 shadow-sm">
+                        <i class="fa-solid fa-chart-column d-block fs-3 mb-2"></i> Analitik Raporlar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

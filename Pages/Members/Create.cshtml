@@ -1,0 +1,71 @@
+@page "/Members/Create"
+@model RazorClubPortal.Pages.Members.CreateModel
+@using Microsoft.AspNetCore.Http
+@{
+    ViewData["Title"] = "Yeni Üye";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow border-0 rounded-4">
+                <div class="card-header text-white rounded-top-4" style="background: linear-gradient(135deg, #10b981, #059669);">
+                    <h3 class="mb-0 fw-bold"><i class="fa-solid fa-user-plus me-2"></i>Yeni Üye Ekle</h3>
+                </div>
+                <div class="card-body p-4">
+
+                    @if (!string.IsNullOrEmpty(Model.errorMessage))
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show rounded-3" role="alert">
+                            <i class="fa-solid fa-triangle-exclamation me-2"></i> @Model.errorMessage
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    }
+
+                    <form method="post">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-muted">Üye Adı Soyadı</label>
+                            <input name="FullName" value="@Model.member.FullName" class="form-control rounded-3" placeholder="Örn: Ahmet Yılmaz" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-muted">E-Posta Adresi</label>
+                            <input name="Email" type="email" value="@Model.member.Email" class="form-control rounded-3" placeholder="Örn: ahmet@gmail.com" required />
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-muted">Üye Olacağı Kulüp</label>
+                            <select name="ClubId" class="form-select rounded-3" required>
+                                <option value="">Bir kulüp seçiniz...</option>
+                                @foreach (var club in Model.Clubs)
+                                {
+                                    @if (club.Id == Model.member.ClubId)
+                                    {
+                                        <option value="@club.Id" selected>@club.ClubName</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@club.Id">@club.ClubName</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-success fw-bold px-4 rounded-3 shadow-sm">
+                                <i class="fa-solid fa-circle-check me-2"></i>Kaydet
+                            </button>
+                            @{
+                                var cancelUrl = HttpContext.Session.GetString("UserRole") == "Admin" ? "/Members/Index" : "/Clubs/Index";
+                            }
+                            <a href="@cancelUrl" class="btn btn-outline-secondary px-4 rounded-3">
+                                İptal Et ve Geri Dön
+                            </a>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

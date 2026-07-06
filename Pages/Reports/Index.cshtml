@@ -1,0 +1,220 @@
+@page "/Reports/Index"
+@model RazorClubPortal.Pages.Reports.IndexModel
+@{
+    ViewData["Title"] = "Raporlar ve Analitik";
+}
+
+<div class="container mt-4">
+
+    <!-- Başlık Bölümü -->
+    <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
+        <div>
+            <h2 class="fw-bold text-dark mb-1"><i class="fa-solid fa-chart-line text-primary me-2"></i>Analitik ve Raporlama</h2>
+            <p class="text-muted mb-0">Kulüplerin üye dağılımı ve kayıtlı üye analitik raporları</p>
+        </div>
+        <button type="button" class="btn btn-danger fw-bold shadow-sm" onclick="exportTableToPDF('reportsContainer', 'Kulup_ve_Uye_Analitik_Raporu', 'kulup_analitik_raporu.pdf')">
+            <i class="fa-solid fa-file-pdf me-1"></i> Tüm Raporu PDF Olarak İndir
+        </button>
+    </div>
+
+    <!-- Raporlama Alanı -->
+    <div id="reportsContainer">
+
+        <!-- KPI Kartları -->
+        <div class="row mb-4">
+            <div class="col-md-4 mb-3">
+                <div class="card border-0 shadow-sm rounded-4 text-white" style="background: linear-gradient(135deg, #4f46e5, #6366f1);">
+                    <div class="card-body p-4 text-center">
+                        <i class="fa-solid fa-people-group fs-1 mb-2 opacity-75"></i>
+                        <h6 class="text-uppercase small fw-bold opacity-75">Toplam Kulüp Sayısı</h6>
+                        <h2 class="display-5 fw-bold mb-0">@Model.TotalClubs</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card border-0 shadow-sm rounded-4 text-white" style="background: linear-gradient(135deg, #10b981, #34d399);">
+                    <div class="card-body p-4 text-center">
+                        <i class="fa-solid fa-users fs-1 mb-2 opacity-75"></i>
+                        <h6 class="text-uppercase small fw-bold opacity-75">Toplam Üye Sayısı</h6>
+                        <h2 class="display-5 fw-bold mb-0">@Model.TotalMembers</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card border-0 shadow-sm rounded-4 text-white" style="background: linear-gradient(135deg, #f59e0b, #fbbf24);">
+                    <div class="card-body p-4 text-center">
+                        <i class="fa-solid fa-chart-simple fs-1 mb-2 opacity-75"></i>
+                        <h6 class="text-uppercase small fw-bold opacity-75">Kulüp Başına Ortalama Üye</h6>
+                        <h2 class="display-5 fw-bold mb-0">@Model.AvgMembersPerClub</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grafikler -->
+        <div class="row mb-5">
+            <div class="col-lg-7 mb-4">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                    <div class="card-header bg-white border-0 pt-4">
+                        <h5 class="fw-bold mb-0 text-dark"><i class="fa-solid fa-chart-column text-primary me-2"></i>Kulüplere Göre Üye Sayısı</h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <canvas id="clubBarChart" style="min-height: 280px;"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5 mb-4">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                    <div class="card-header bg-white border-0 pt-4">
+                        <h5 class="fw-bold mb-0 text-dark"><i class="fa-solid fa-chart-pie text-success me-2"></i>Üye Dağılım Yüzdesi</h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <canvas id="clubDoughnutChart" style="min-height: 280px;"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detaylı JOIN Tablosu -->
+        <div class="card border-0 shadow rounded-4 mb-4">
+            <div class="card-header text-white rounded-top-4" style="background: linear-gradient(135deg, #1e293b, #334155);">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0 fw-bold"><i class="fa-solid fa-table-list me-2"></i>Detaylı Üye & Kulüp Eşleşme Listesi</h5>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover table-striped align-middle mb-0">
+                        <thead class="table-dark">
+                            <tr>
+                                <th style="width: 80px; padding-left: 1.5rem;">Üye ID</th>
+                                <th>Üye Adı Soyadı</th>
+                                <th>E-Posta Adresi</th>
+                                <th style="padding-right: 1.5rem;">Kulübü</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.JoinedGridData.Count == 0)
+                            {
+                                <tr>
+                                    <td colspan="4" class="text-center py-4 text-muted">Eşleşen kayıtlı üye verisi bulunamadı.</td>
+                                </tr>
+                            }
+                            else
+                            {
+                                @foreach (var item in Model.JoinedGridData)
+                                {
+                                    <tr>
+                                        <td style="padding-left: 1.5rem;">@item.MemberId</td>
+                                        <td><strong>@item.MemberName</strong></td>
+                                        <td>@item.MemberEmail</td>
+                                        <td style="padding-right: 1.5rem;">
+                                            <span class="badge bg-primary px-3 py-2 rounded-pill">@item.ClubName</span>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        $(document).ready(function () {
+            var labels = [];
+            var dataValues = [];
+            
+            @foreach (var stat in Model.ClubChartData)
+            {
+                <text>
+                labels.push("@Html.Raw(stat.ClubName)");
+                dataValues.push(@stat.MemberCount);
+                </text>
+            }
+
+            if(labels.length === 0) {
+                labels = ["Yazılım ve Yapay Zeka Kulübü", "Müzik ve Sanat Kulübü", "Girişimcilik ve İnovasyon", "Spor ve Sağlıklı Yaşam"];
+                dataValues = [2, 2, 0, 0];
+            }
+
+            var colors = [
+                'rgba(79, 70, 229, 0.85)',
+                'rgba(16, 185, 129, 0.85)',
+                'rgba(245, 158, 11, 0.85)',
+                'rgba(239, 68, 68, 0.85)',
+                'rgba(6, 182, 212, 0.85)',
+                'rgba(236, 72, 153, 0.85)',
+                'rgba(139, 92, 246, 0.85)'
+            ];
+
+            var borderColors = [
+                'rgb(79, 70, 229)',
+                'rgb(16, 185, 129)',
+                'rgb(245, 158, 11)',
+                'rgb(239, 68, 68)',
+                'rgb(6, 182, 212)',
+                'rgb(236, 72, 153)',
+                'rgb(139, 92, 246)'
+            ];
+
+            // Bar Chart
+            var ctxBar = document.getElementById('clubBarChart').getContext('2d');
+            new Chart(ctxBar, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Kayıtlı Üye Sayısı',
+                        data: dataValues,
+                        backgroundColor: colors.slice(0, labels.length),
+                        borderColor: borderColors.slice(0, labels.length),
+                        borderWidth: 2,
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: { stepSize: 1 }
+                        }
+                    }
+                }
+            });
+
+            // Doughnut Chart
+            var ctxDoughnut = document.getElementById('clubDoughnutChart').getContext('2d');
+            new Chart(ctxDoughnut, {
+                type: 'doughnut',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: dataValues,
+                        backgroundColor: colors.slice(0, labels.length),
+                        borderColor: '#fff',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+        });
+    </script>
+}

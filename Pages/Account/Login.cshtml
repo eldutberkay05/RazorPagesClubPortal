@@ -1,0 +1,170 @@
+@page
+@model RazorClubPortal.Pages.Account.LoginModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Giriş Yap - Kulüp Bilgi Portalı</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f172a, #1e1b4b, #311042);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #f1f5f9;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .login-card {
+            background: rgba(30, 41, 59, 0.45);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 440px;
+            padding: 2.5rem;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @@keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .login-logo {
+            font-size: 2.5rem;
+            background: linear-gradient(45deg, #a855f7, #6366f1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .login-subtitle {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-control {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #f1f5f9;
+            border-radius: 12px;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            background: rgba(15, 23, 42, 0.8);
+            border-color: #818cf8;
+            box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.25);
+            color: #f1f5f9;
+        }
+
+        .form-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #cbd5e1;
+            margin-bottom: 0.5rem;
+        }
+
+        .btn-submit {
+            background: linear-gradient(90deg, #6366f1, #a855f7);
+            border: none;
+            color: white;
+            padding: 0.8rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        .divider {
+            height: 1px;
+            background: rgba(255, 255, 255, 0.08);
+            margin: 1.5rem 0;
+        }
+
+        .alert-custom {
+            background: rgba(239, 68, 68, 0.25);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #fca5a5;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            padding: 0.75rem 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <div class="login-logo"><i class="fa-solid fa-users-rectangle me-2"></i>razorProje</div>
+        <div class="login-subtitle">Üye ve Kulüp Yönetim Portalı</div>
+
+        @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+        {
+            <div class="alert alert-custom mb-4 d-flex align-items-center">
+                <i class="fa-solid fa-triangle-exclamation me-2 fs-5"></i>
+                <div>@Model.ErrorMessage</div>
+            </div>
+        }
+
+        <form method="post">
+            <div class="mb-3">
+                <label class="form-label" for="username"><i class="fa-solid fa-user me-1 text-indigo"></i> Kullanıcı Adı</label>
+                <input asp-for="Username" type="text" class="form-control" id="username" placeholder="admin veya user" required autocomplete="off" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label" for="password"><i class="fa-solid fa-lock me-1 text-indigo"></i> Şifre</label>
+                <input asp-for="Password" type="password" class="form-control" id="password" placeholder="••••••••" required />
+            </div>
+
+            <button type="submit" class="btn btn-submit w-100">
+                <i class="fa-solid fa-right-to-bracket me-2"></i> Güvenli Giriş Yap
+            </button>
+        </form>
+
+        <div class="divider"></div>
+        <div class="text-center text-muted small">
+            <div class="mb-2">Giriş Yapmak İçin Tıklayın (Otomatik Doldur):</div>
+            <div class="d-flex justify-content-center gap-2">
+                <button type="button" class="btn btn-sm btn-outline-info text-white border-secondary px-3 py-1" style="background: rgba(13, 202, 240, 0.15); font-size: 0.8rem; border-radius: 8px;" onclick="fillCredentials('admin', '123')">
+                    <i class="fa-solid fa-user-shield me-1"></i> Admin (Yönetici)
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-light text-white border-secondary px-3 py-1" style="background: rgba(255, 255, 255, 0.05); font-size: 0.8rem; border-radius: 8px;" onclick="fillCredentials('user', '123')">
+                    <i class="fa-solid fa-user me-1"></i> User (Ziyaretçi)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function fillCredentials(user, pass) {
+            document.getElementById('username').value = user;
+            document.getElementById('password').value = pass;
+        }
+    </script>
+</body>
+</html>

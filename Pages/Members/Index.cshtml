@@ -1,0 +1,72 @@
+@page "/Members/Index"
+@model RazorClubPortal.Pages.Members.IndexModel
+@{
+    ViewData["Title"] = "Üyeler";
+}
+
+<div class="container mt-4">
+    <div class="card shadow border-0 rounded-4">
+        <div class="card-header text-white rounded-top-4" style="background: linear-gradient(135deg, #0d6efd, #6610f2);">
+            <div class="d-flex justify-content-between align-items-center">
+                <h3 class="mb-0 fw-bold"><i class="fa-solid fa-users me-2"></i>Üye Listesi</h3>
+                <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-danger fw-bold shadow-sm btn-sm" onclick="exportTableToPDF('membersTable', 'Kayıtlı Üyeler Listesi', 'uye_listesi.pdf')">
+                        <i class="fa-solid fa-file-pdf me-1"></i> PDF İndir
+                    </button>
+                    <a href="/Members/Create" class="btn btn-light fw-bold btn-sm">
+                        + Yeni Üye Ekle
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+
+            <div class="table-responsive">
+                <table class="table table-hover table-bordered align-middle" id="membersTable">
+                    <thead class="table-dark">
+                        <tr>
+                            <th style="width: 80px;">ID</th>
+                            <th>Adı Soyadı</th>
+                            <th>E-Posta Adresi</th>
+                            <th>Kayıtlı Kulübü</th>
+                            <th style="width: 220px;" class="text-center" data-html2pdf-ignore="true">İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.memberList.Count == 0)
+                        {
+                            <tr>
+                                <td colspan="5" class="text-center text-muted">Kayıtlı üye bulunamadı.</td>
+                            </tr>
+                        }
+                        else
+                        {
+                            @foreach (var item in Model.memberList)
+                            {
+                                <tr>
+                                    <td>@item.Id</td>
+                                    <td><strong>@item.FullName</strong></td>
+                                    <td>@item.Email</td>
+                                    <td>
+                                        <span class="badge bg-primary px-3 py-2 rounded-pill">
+                                            @(item.Club?.ClubName ?? "Kulüpsüz")
+                                        </span>
+                                    </td>
+                                    <td class="text-center" data-html2pdf-ignore="true">
+                                        <a href="/Members/Edit?ID=@item.Id" class="btn btn-warning btn-sm fw-bold me-1">
+                                            <i class="fa-solid fa-pen-to-square"></i> Güncelle
+                                        </a>
+                                        <a href="/Members/Delete?ID=@item.Id" class="btn btn-danger btn-sm fw-bold" onclick="return confirm('Bu üyeyi silmek istediğinize emin misiniz?');">
+                                            <i class="fa-solid fa-trash-can"></i> Sil
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</div>
